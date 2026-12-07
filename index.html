@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="shark">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Valerie Liang</title>
   <meta name="description" content="Valerie Liang — CS, Applied Math &amp; Statistics, and Cognitive Science at Johns Hopkins. Machine learning for robotics and perception."/>
+  <link rel="icon" href="favicon.ico?v=2" sizes="32x32"/>
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" id="favicon"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"/>
+  <meta name="theme-color" content="#03243a"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
@@ -40,9 +44,6 @@
   <!-- HERO -->
   <section id="hero">
     <div class="glass" style="position:relative;">
-      <!-- Sun, planet, moon and comet are injected here by main.js -->
-      <div id="hero-decor"></div>
-
       <h1 class="hero-name">Hello,<br/>I'm <em>Valerie.</em></h1>
       <p class="hero-tagline">
         Student at Johns Hopkins University, studying computer science,
@@ -129,6 +130,37 @@
             <span class="exp-loc">Baltimore, MD</span>
           </div>
         </div>
+
+        <div class="theses">
+          <div class="thesis">
+            <p class="thesis-kind">M.S.E. Thesis · In progress</p>
+            <h4 class="thesis-title">Interaction-Aware MPC and Vector-Field Control for Lawful Yielding at Pedestrian Crossings</h4>
+            <p class="thesis-advisors">Advisors: Chien-Ming Huang, I-Jeng Wang &amp; Kapil D. Katyal</p>
+            <p class="thesis-blurb">
+              The question of when an autonomous vehicle that has yielded at a
+              crosswalk may go again, which is left open by traffic law, is
+              studied. SIA-MPC, a belief- and interaction-aware planner by
+              which pedestrian intent is inferred, is being developed and is
+              benchmarked against vector-field, timer, AEB, and RSS-style
+              baselines in a shared simulation with pre-registered failure
+              thresholds.
+            </p>
+          </div>
+
+          <div class="thesis">
+            <p class="thesis-kind">B.S. Thesis · In progress</p>
+            <h4 class="thesis-title">Seeing is Not Believing: A Mechanistic Analysis of Visual Illusions in Vision-Language Models</h4>
+            <p class="thesis-advisors">Advisor: Jennifer Hu</p>
+            <p class="thesis-blurb">
+              Across 21 classical illusions and 19 open VLMs, it is shown with
+              linear probes that whether targets are equal is encoded
+              internally, even when the models' answers are fooled. Activation
+              patching, steering, and pixel-matched controls are now being
+              used so that the point at which that signal is lost can be
+              located.
+            </p>
+          </div>
+        </div>
       </article>
     </div>
   </div>
@@ -139,6 +171,8 @@
   </footer>
 </div>
 
+<script src="sealife.js"></script>
+<script src="ocean.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

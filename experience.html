@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="shark">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Experience · Valerie Liang</title>
   <meta name="description" content="Research and engineering experience — NASA Armstrong, NASA JPL, NSF REU, JHU Mars Rover Team, Semester.ly."/>
+  <link rel="icon" href="favicon.ico?v=2" sizes="32x32"/>
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" id="favicon"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"/>
+  <meta name="theme-color" content="#03243a"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
@@ -69,29 +73,31 @@
         <p class="exp-note">Flight Test Instrumentation &amp; System Integration Branch (Code 550)</p>
         <ul class="exp-bullets">
           <li>
-            Investigating whether actuator faults can be identified from raw
-            telemetry by a model small enough to run on NASA's High-Performance
-            Spaceflight Computing (HPSC) processor, replacing threshold logic
-            that requires per-vehicle tuning and degrades when telemetry drops
-            out.
+            It is being investigated whether actuator faults can be identified
+            from raw telemetry by a model small enough to run on NASA's
+            High-Performance Spaceflight Computing (HPSC) processor, so that
+            threshold logic which requires per-vehicle tuning, and which is
+            degraded when telemetry drops out, can be replaced.
           </li>
           <li>
-            Built an 87K-parameter 1D CNN that separates seven actuator and
-            power-bus fault states at 99.1% accuracy and holds above 98%
-            through two-second telemetry blackouts, establishing that the
-            blackout case does not require a separate estimator.
+            An 87K-parameter 1D CNN was built, by which seven actuator and
+            power-bus fault states are separated at 99.1% accuracy and
+            accuracy is held above 98% through two-second telemetry blackouts.
+            It was thereby established that a separate estimator is not
+            required for the blackout case.
           </li>
           <li>
-            Reduced the model 3.4&times; in size and 1.75&times; in latency via
-            int8 post-training quantization with no measurable accuracy loss,
-            bringing it inside the flight compute budget.
+            The model was reduced 3.4&times; in size and 1.75&times; in
+            latency via int8 post-training quantization with no measurable
+            accuracy loss, and was thus brought inside the flight compute
+            budget.
           </li>
           <li>
-            Constructed the training corpus with no prior dataset: wrote an
-            RS-485 driver to command the actuator, characterized its noise
-            signature on hardware, and rebuilt the response in a Simulink
-            plant model, surfacing a 10&times; torque-constant error in the
-            existing model.
+            The training corpus was constructed with no prior dataset: an
+            RS-485 driver was written to command the actuator, its noise
+            signature was characterized on hardware, and the response was
+            rebuilt in a Simulink plant model, where a 10&times;
+            torque-constant error in the existing model was surfaced.
           </li>
         </ul>
       </article>
@@ -110,22 +116,25 @@
         <p class="exp-note">NASA-ISRO Synthetic Aperture Radar (NISAR) Algorithm Development Team</p>
         <ul class="exp-bullets">
           <li>
-            Addressed a failure mode in NISAR's radio frequency interference
-            (RFI) mitigation stage, where a fixed eigenvalue cutoff under-nulls
-            heavily contaminated tiles and over-nulls genuine scatterers, by
-            learning the boundary per tile with a two-branch CNN.
+            A failure mode in NISAR's radio frequency interference (RFI)
+            mitigation stage, in which heavily contaminated tiles are
+            under-nulled and genuine scatterers are over-nulled by a fixed
+            eigenvalue cutoff, was addressed by the boundary being learned per
+            tile with a two-branch CNN.
           </li>
           <li>
-            Suppressed more residual RFI than classical eigenvalue-decomposition
-            methods in high-power regions while preserving bright urban
-            scatterers that the deployed frequency-domain mitigation discards
-            as interference, isolating a class of scenes where the classical
-            criterion is systematically wrong rather than merely noisy.
+            More residual RFI was suppressed than by classical
+            eigenvalue-decomposition methods in high-power regions, while
+            bright urban scatterers that are discarded as interference by the
+            deployed frequency-domain mitigation were preserved. A class of
+            scenes was thereby isolated in which the classical criterion is
+            systematically wrong rather than merely noisy.
           </li>
           <li>
-            Matched production and state-of-the-art quality across a curated
-            seven-scene benchmark, delivered as a drop-in stage preserving
-            existing HDF5 formats and pipeline interfaces.
+            Production and state-of-the-art quality was matched across a
+            curated seven-scene benchmark, and the work was delivered as a
+            drop-in stage by which existing HDF5 formats and pipeline
+            interfaces are preserved.
           </li>
         </ul>
       </article>
@@ -144,26 +153,27 @@
         <p class="exp-note">Advised by Dr. Subhadeep Chakraborty and Sabrullah Deniz</p>
         <ul class="exp-bullets">
           <li>
-            Asked whether removing fixed rendezvous points from truck-drone
-            delivery, so drones launch from and reintercept a truck in motion,
-            recovers the idle time both vehicles spend waiting.
+            It was asked whether the idle time spent waiting by both vehicles
+            is recovered when fixed rendezvous points are removed from
+            truck-drone delivery, so that drones are launched from, and
+            reintercept, a truck in motion.
           </li>
           <li>
-            Reduced last-mile delivery time 33&ndash;48% against a truck-only
-            baseline across two Knoxville case studies, and traced the upper
-            end of the range to the city's 80% one-way street network rather
-            than to the policy itself.
+            Last-mile delivery time was reduced 33&ndash;48% against a
+            truck-only baseline across two Knoxville case studies, and the
+            upper end of the range was traced to the city's 80% one-way street
+            network rather than to the policy itself.
           </li>
           <li>
-            Trained a single drone policy covering both delivery and
-            moving-truck interception through a shared encoder with
-            phase-specific actor-critic heads, paired with a DQN truck router
-            using prioritized experience replay.
+            A single drone policy covering both delivery and moving-truck
+            interception was trained through a shared encoder with
+            phase-specific actor-critic heads, and was paired with a DQN truck
+            router in which prioritized experience replay is used.
           </li>
           <li>
-            Grounded the result in operational limits by modeling a
-            20&ndash;80% usable battery window and a 10-mile range, so the
-            reported gains hold under fielded constraints.
+            The result was grounded in operational limits by a 20&ndash;80%
+            usable battery window and a 10-mile range being modeled, so that
+            the reported gains are held under fielded constraints.
           </li>
         </ul>
       </article>
@@ -189,24 +199,26 @@
         <p class="exp-note">Student-run competition team &#183; autonomy subsystem of a competition rover fielded annually at the University Rover Challenge</p>
         <ul class="exp-bullets">
           <li>
-            <strong>Autonomous Subteam Lead, Dec. 2025 &mdash; Present.</strong>
-            Leading eight engineers against a fixed competition date, setting
-            timelines and owning the interfaces where four sensor pipelines
-            meet the rest of the vehicle, so mechanical and electrical work
-            can proceed without waiting on autonomy.
+            <strong>Autonomous Subteam Lead, Dec. 2025 &mdash;
+            Present.</strong> Eight engineers are led against a fixed
+            competition date. Timelines are set, and the interfaces where four
+            sensor pipelines meet the rest of the vehicle are owned, so that
+            mechanical and electrical work can be carried out without autonomy
+            being waited on.
           </li>
           <li>
-            Delivered the team's GPS-independent localization module, a
-            competition requirement rather than an exercise: implemented
-            visual odometry and an Unscented Kalman Filter fusing encoder,
-            inertial, satellite, and stereo measurements into a single pose
-            estimate the navigation stack consumes directly.
+            The team's GPS-independent localization module, a competition
+            requirement rather than an exercise, was delivered: visual
+            odometry was implemented, along with an Unscented Kalman Filter by
+            which encoder, inertial, satellite, and stereo measurements are
+            fused into a single pose estimate that is consumed directly by the
+            navigation stack.
           </li>
           <li>
-            Developed a visual SLAM pipeline from scratch in ROS 2 with the
-            ZED SDK for stereo depth, pose tracking, and mapping, validated on
-            recorded sequences before vehicle integration so field time was
-            spent on tuning rather than debugging.
+            A visual SLAM pipeline was developed from scratch in ROS 2, with
+            the ZED SDK used for stereo depth, pose tracking, and mapping. It
+            was validated on recorded sequences before vehicle integration, so
+            that field time was spent on tuning rather than debugging.
           </li>
         </ul>
       </article>
@@ -225,19 +237,22 @@
         <p class="exp-note">Student-run open-source project &#183; course-scheduling platform used by 6,000+ students across multiple universities, maintained in coordination with university IT</p>
         <ul class="exp-bullets">
           <li>
-            <strong>Team Lead, Feb. 2026 &mdash; Present.</strong> Own outage
-            response with university IT and hold 99.9% uptime through
-            registration periods, when the entire user base arrives at once;
-            set technical direction and hire onto the team.
+            <strong>Team Lead, Feb. 2026 &mdash; Present.</strong> Outage
+            response is owned jointly with university IT, and 99.9% uptime is
+            maintained through registration periods, when the entire user base
+            arrives at once. Technical direction is set, and new members are
+            hired onto the team.
           </li>
           <li>
-            Built API ingestion pipelines with Python, Django, PostgreSQL, and
-            Docker to integrate institutional course catalogs, absorbing
-            upstream schema changes the university makes without notice so
-            the platform stays correct each term.
+            API ingestion pipelines were built with Python, Django,
+            PostgreSQL, and Docker so that institutional course catalogs could
+            be integrated. Upstream schema changes made by the university
+            without notice are absorbed, so that the platform is kept correct
+            each term.
           </li>
           <li>
-            Built an automated prerequisite checker with PDF transcript parsing.
+            An automated prerequisite checker with PDF transcript parsing was
+            built.
           </li>
         </ul>
       </article>
@@ -254,6 +269,8 @@
   </footer>
 </div>
 
+<script src="sealife.js"></script>
+<script src="ocean.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

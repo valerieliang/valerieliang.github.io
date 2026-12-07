@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="shark">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Projects · Valerie Liang</title>
   <meta name="description" content="Projects by Valerie Liang — machine learning, robotics, computer vision, and a few things built purely for fun."/>
+  <link rel="icon" href="favicon.ico?v=2" sizes="32x32"/>
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" id="favicon"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"/>
+  <meta name="theme-color" content="#03243a"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
@@ -55,7 +59,23 @@
                id="panel-software" aria-labelledby="tab-software">
         <p class="section-label">Featured</p>
         <div class="projects-grid stagger">
-<a href="https://github.com/valerieliang/rfi-mitigation" target="_blank" rel="noopener" class="project-card">
+      <a href="https://github.com/valerieliang/rubble-rescue-quadruped" target="_blank" rel="noopener" class="project-card">
+        <div class="project-main">
+          <p class="project-lang">Python · MPC · MuJoCo</p>
+          <div class="project-name">Rubble Rescue Quadruped</div>
+          <p class="project-desc">
+            Drone-informed, priority-aware search and rescue with a Unitree Go2
+            quadruped in simulation. A drone's noisy survey seeds a belief over
+            survivor locations; the robot ranks whom to reach first by urgency
+            and travel time, approaches with a 10&nbsp;Hz MPC planner, and stays
+            clear of survivors and hazard zones through a control barrier
+            function safety filter.
+          </p>
+        </div>
+        <span class="project-arrow">&#8599;</span>
+      </a>
+
+      <a href="https://github.com/valerieliang/rfi-mitigation" target="_blank" rel="noopener" class="project-card">
         <div class="project-main">
           <p class="project-lang">Python · Signal Processing · ML</p>
           <div class="project-name">RFI Mitigation for the NISAR Satellite Mission</div>
@@ -103,8 +123,8 @@
       <section class="subtab-panel" role="tabpanel" data-panel="hardware"
                id="panel-hardware" aria-labelledby="tab-hardware" hidden>
         <p class="panel-lead">
-          I picked up an Arduino at HopHacks 2026 and I'm starting to learn
-          and build with it!
+          An Arduino was picked up at HopHacks 2026, and learning and building
+          with it are now being started.
         </p>
 
         <p class="section-label">Builds</p>
@@ -140,6 +160,8 @@
   </footer>
 </div>
 
+<script src="sealife.js"></script>
+<script src="ocean.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
