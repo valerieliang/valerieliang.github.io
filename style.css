@@ -6,12 +6,12 @@
 
 :root {
   --nav-h: 64px;
-  --serif: 'DM Serif Display', Georgia, serif;
-  /* Was Silkscreen. As a pixel font its C and O are near-identical below
-     about 12px, which is the size most labels here use. Space Mono keeps the
-     retro machine feel with letterforms that separate at small sizes. */
-  --mono: 'Space Mono', 'Courier New', monospace;
-  --sans: 'Outfit', sans-serif;
+  /* Fraunces for headings, IBM Plex Sans for reading text, Inter for UI.
+     --mono is kept as the name for the small uppercase UI type (nav, buttons,
+     labels), but it is no longer a monospace face. */
+  --serif: 'Fraunces', Georgia, serif;
+  --mono: 'Inter', system-ui, sans-serif;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
   --glass-bg: rgba(9,7,26,0.78);
   --glass-border: rgba(255,255,255,0.07);
   --text-hi: #eef2f7;
@@ -1528,5 +1528,226 @@ footer span {
   [data-theme="shark"] .subtab-panel .exp-item:first-child,
   [data-theme="shark"] .pub-item {
     padding: 20px 18px;
+  }
+}
+
+/* =========================================================================
+   LEGIBILITY PASS
+   The nav, headings and buttons were too faint against the moving water.
+   These overrides raise their contrast without changing the layout.
+   ========================================================================= */
+
+/* --- Nav bar --- */
+nav,
+[data-theme="shark"] nav {
+  background: rgba(3, 16, 30, 0.88);
+  border-bottom: 1px solid rgba(var(--ac-rgb), 0.28);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.nav-logo {
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(225, 236, 250, 0.82);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #ffffff;
+}
+
+.nav-links a::after {
+  height: 2px;
+  background: rgba(var(--hl-rgb), 0.9);
+}
+
+.nav-drawer a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(225, 236, 250, 0.82);
+}
+
+.nav-drawer a.active,
+.nav-drawer a:hover {
+  color: #ffffff;
+}
+
+.nav-hamburger span {
+  height: 2px;
+  background: rgba(225, 236, 250, 0.85);
+}
+
+@media (max-width: 880px) {
+  .nav-links a {
+    font-size: 0.64rem;
+  }
+}
+
+/* --- Headings --- */
+.page-title,
+.hero-name,
+.contact-heading {
+  color: #ffffff;
+  text-shadow: 0 2px 20px rgba(1, 10, 22, 0.85), 0 0 2px rgba(1, 10, 22, 0.6);
+}
+
+.section-label,
+[data-theme="shark"] .section-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(3, 18, 34, 0.88);
+  border: 1px solid rgba(var(--ac-rgb), 0.35);
+  border-left: 3px solid rgba(var(--hl-rgb), 0.95);
+}
+
+.section-label::after {
+  background: repeating-linear-gradient(90deg, rgba(var(--hl-rgb), 0.7) 0px, rgba(var(--hl-rgb), 0.7) 3px, transparent 3px, transparent 8px);
+}
+
+/* --- Buttons --- */
+.btn {
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: rgba(var(--ac-rgb), 0.32);
+  border: 1px solid rgba(var(--hl-rgb), 0.85);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: rgba(var(--ac-rgb), 0.5);
+  border-color: #ffffff;
+}
+
+.btn-ghost {
+  background: rgba(3, 18, 34, 0.7);
+  border: 1px solid rgba(225, 236, 250, 0.55);
+  color: #ffffff;
+}
+
+.btn-ghost:hover {
+  border-color: #ffffff;
+  background: rgba(3, 18, 34, 0.9);
+}
+
+.subtab {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: rgba(225, 236, 250, 0.85);
+  background: rgba(3, 18, 34, 0.75);
+  border: 1px solid rgba(225, 236, 250, 0.3);
+}
+
+.subtab:hover {
+  color: #ffffff;
+  border-color: rgba(var(--hl-rgb), 0.8);
+}
+
+.subtab.active {
+  color: #04182b;
+  background: rgba(var(--hl-rgb), 0.95);
+  border-color: rgba(var(--hl-rgb), 1);
+}
+
+.pub-link,
+.abstract-modal-code {
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(var(--ac-rgb), 0.2);
+  border-color: rgba(var(--hl-rgb), 0.8);
+}
+
+.pub-link:hover,
+.abstract-modal-code:hover {
+  background: rgba(var(--ac-rgb), 0.45);
+}
+
+.more-link a {
+  font-weight: 600;
+  color: #cfe2ff;
+}
+
+@media (max-width: 700px) {
+  .subtab {
+    font-size: 0.6rem;
+  }
+}
+
+/* =========================================================================
+   TYPE: FRAUNCES + INTER
+   Inter is narrower than the old monospace, so the small uppercase labels
+   are nudged up a size and given a little more tracking to match.
+   ========================================================================= */
+.nav-logo,
+.page-title,
+.hero-name,
+.contact-heading,
+.exp-role,
+.project-name,
+.pub-title,
+.thesis-title,
+.abstract-modal-title {
+  font-weight: 400;
+}
+
+.nav-links a {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+}
+
+.btn,
+.subtab,
+.section-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+}
+
+.exp-date,
+.exp-loc,
+.project-lang,
+.pub-year,
+.pub-authors,
+.pub-abstract-hint,
+.link-label,
+.thesis-kind,
+.abstract-modal-venue,
+.abstract-modal-label,
+.abstract-modal-authors,
+footer span {
+  font-size: 0.66rem;
+  font-weight: 500;
+}
+
+.pill,
+.pub-link,
+.abstract-modal-code,
+.skill-row-label,
+.more-link {
+  font-size: 0.72rem;
+}
+
+/* Name in the hero: keep the light-blue colour, drop the italic. */
+.hero-name em {
+  font-style: normal;
+}
+
+@media (max-width: 880px) {
+  .nav-links a {
+    font-size: 0.66rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .subtab {
+    font-size: 0.66rem;
   }
 }
