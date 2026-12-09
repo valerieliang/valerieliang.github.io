@@ -11,8 +11,24 @@
   <meta name="theme-color" content="#03243a"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css"/>
+  <script>
+    // Pick the colour mode before first paint: saved choice, else the OS setting.
+    (function () {
+      var m = null;
+      try { m = localStorage.getItem('mode'); } catch (e) {}
+      if (m !== 'light' && m !== 'dark') {
+        m = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-mode', m);
+      // Paused motion ('0') or full. Full unless the OS asks for reduced motion.
+      var v = null;
+      try { v = localStorage.getItem('motion'); } catch (e) {}
+      if (v === null) v = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? '0' : '100';
+      document.documentElement.setAttribute('data-motion', v === '0' ? 'off' : 'on');
+    })();
+  </script>
 </head>
 <body>
 
@@ -137,13 +153,7 @@
             <h4 class="thesis-title">Interaction-Aware MPC and Vector-Field Control for Lawful Yielding at Pedestrian Crossings</h4>
             <p class="thesis-advisors">Advisors: Chien-Ming Huang, I-Jeng Wang &amp; Kapil D. Katyal</p>
             <p class="thesis-blurb">
-              The question of when an autonomous vehicle that has yielded at a
-              crosswalk may go again, which is left open by traffic law, is
-              studied. SIA-MPC, a belief- and interaction-aware planner by
-              which pedestrian intent is inferred, is being developed and is
-              benchmarked against vector-field, timer, AEB, and RSS-style
-              baselines in a shared simulation with pre-registered failure
-              thresholds.
+              Measuring where law-compliant autonomous vehicles fail at marked crosswalks: the resume decision, when a car that has yielded may go again, which traffic law leaves unspecified. Developed SIA-MPC, a belief- and interaction-aware MPC planner that infers pedestrian intent, and benchmarking it against vector-field, fixed-timer, visual-cue, AEB, and RSS-style baselines in a shared simulation with pre-registered failure thresholds.
             </p>
           </div>
 
@@ -152,12 +162,7 @@
             <h4 class="thesis-title">Seeing is Not Believing: A Mechanistic Analysis of Visual Illusions in Vision-Language Models</h4>
             <p class="thesis-advisors">Advisor: Jennifer Hu</p>
             <p class="thesis-blurb">
-              Across 21 classical illusions and 19 open VLMs, it is shown with
-              linear probes that whether targets are equal is encoded
-              internally, even when the models' answers are fooled. Activation
-              patching, steering, and pixel-matched controls are now being
-              used so that the point at which that signal is lost can be
-              located.
+              Built a 261-image set of 21 classical illusions with matched controls and tested 19 open VLMs. Showed with linear probes that hidden states encode equal vs.&nbsp;different on unseen illusions (AUC 0.68&ndash;0.86) while the models&rsquo; answers are fooled; now testing where that signal is lost with activation patching, steering, and pixel-matched controls.
             </p>
           </div>
         </div>

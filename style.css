@@ -6,10 +6,10 @@
 
 :root {
   --nav-h: 64px;
-  /* Fraunces for headings, IBM Plex Sans for reading text, Inter for UI.
+  /* Georgia for headings, IBM Plex Sans for reading text, Inter for UI.
      --mono is kept as the name for the small uppercase UI type (nav, buttons,
      labels), but it is no longer a monospace face. */
-  --serif: 'Fraunces', Georgia, serif;
+  --serif: Georgia, 'Times New Roman', serif;
   --mono: 'Inter', system-ui, sans-serif;
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
   --glass-bg: rgba(9,7,26,0.78);
@@ -231,7 +231,7 @@ nav {
 }
 
 .hero-name em {
-  font-style: italic;
+  font-style: normal;
   color: rgba(var(--hl-rgb), 0.95);
 }
 
@@ -585,7 +585,7 @@ nav {
 .pub-venue {
   font-size: 0.9rem;
   color: var(--text-mid);
-  font-style: italic;
+  font-style: normal;
 }
 
 /* Contact */
@@ -600,7 +600,7 @@ nav {
 }
 
 .contact-heading em {
-  font-style: italic;
+  font-style: normal;
   color: rgba(var(--hl-rgb), 0.92);
 }
 
@@ -956,7 +956,7 @@ footer span {
 .exp-note {
   font-size: 0.85rem;
   color: var(--text-lo);
-  font-style: italic;
+  font-style: normal;
   line-height: 1.65;
   margin: 8px 0 14px;
 }
@@ -1233,32 +1233,6 @@ footer span {
   }
 }
 
-/* The reading column, dimmed so anything drifting behind it stays faint.
-   Masked at both edges so there is no visible seam against the background. */
-.content-scrim {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1040px, 100%);
-  z-index: 2;
-  pointer-events: none;
-  background: rgba(10, 7, 34, 0.80);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-          mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-}
-
-@media (max-width: 1099px) {
-
-  .content-scrim {
-    width: 100%;
-    background: rgba(10, 7, 34, 0.86);
-    -webkit-mask-image: none;
-            mask-image: none;
-  }
-}
-
 /* --- Theses (home, under Education) --------------------------------------
    Short blurbs nested inside the degree entry, set off by a rule on the
    left so they read as part of the degree rather than separate entries. */
@@ -1346,7 +1320,7 @@ footer span {
    stars, and light blue accents.
    ========================================================================= */
 [data-theme="shark"] {
-  --glass-bg: rgba(3, 26, 42, 0.78);
+  --glass-bg: rgba(3, 26, 42, 0.7);
   --glass-border: rgba(165, 200, 245, 0.10);
   --text-hi: #eef5fd;
   --text-mid: rgba(200, 218, 242, 0.75);
@@ -1361,7 +1335,7 @@ footer span {
   background-attachment: fixed;
 }
 
-/* The animals swim above the dimming panel but below the page itself. */
+/* The animals swim above the water but below the page itself. */
 .ocean-canvas.ocean-life {
   z-index: 2;
 }
@@ -1382,11 +1356,6 @@ footer span {
 
 [data-theme="shark"] .nav-drawer {
   background: rgba(3, 18, 34, 0.97);
-}
-
-[data-theme="shark"] .content-scrim {
-  background: rgba(3, 20, 38, 0.78);
-  opacity: var(--sea-scrim, 1);
 }
 
 [data-theme="shark"] .section-label {
@@ -1424,18 +1393,20 @@ footer span {
   color: rgba(225, 242, 248, 0.86);
 }
 
-@media (max-width: 1099px) {
-  [data-theme="shark"] .content-scrim {
-    background: rgba(3, 20, 38, 0.80);
-  }
-}
-
 /* --- Waving whale shark (Connect) ----------------------------------------- */
 [data-theme="shark"] .greeter-wrap {
   width: 108px;
-  right: 22px;
-  bottom: -22px;
+  right: 14px;
+  /* The belly ends at y=101 of the 114-unit viewBox; pull the empty strip
+     under it (13/124 of the width) past the edge so the belly sits on it. */
+  bottom: calc(-108px * 13 / 124);
   animation: whaleBob 4.5s ease-in-out infinite;
+}
+
+/* Room under the links so the whale shark sits in the corner without
+   covering the last row. */
+[data-theme="shark"] #contact-glass {
+  padding-bottom: 108px;
 }
 
 [data-theme="shark"] .greeter-wrap svg {
@@ -1474,7 +1445,10 @@ footer span {
   [data-theme="shark"] .greeter-wrap {
     width: 76px;
     right: 10px;
-    bottom: -18px;
+    bottom: calc(-76px * 13 / 124);
+  }
+  [data-theme="shark"] #contact-glass {
+    padding-bottom: 84px;
   }
 }
 
@@ -1485,15 +1459,27 @@ footer span {
 }
 
 /* --- Reading panels (shark theme) -----------------------------------------
-   The water is busy, so text gets the same solid panel the project cards
-   have: skills, education, experience and publications. */
+   Text gets the same see-through panel the project cards have: skills,
+   education, experience and publications. A light blur keeps it readable
+   while the water still shows through. */
 [data-theme="shark"] .skills-list,
 [data-theme="shark"] .exp-item,
-[data-theme="shark"] .pub-item {
+[data-theme="shark"] .pub-item,
+[data-theme="shark"] .project-card {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   border-radius: 8px;
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* The dark water is busier against light text, so blur it a little more. */
+[data-mode="dark"][data-theme="shark"] .skills-list,
+[data-mode="dark"][data-theme="shark"] .exp-item,
+[data-mode="dark"][data-theme="shark"] .pub-item,
+[data-mode="dark"][data-theme="shark"] .project-card {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 [data-theme="shark"] .skills-list {
@@ -1735,8 +1721,9 @@ footer span {
   font-size: 0.72rem;
 }
 
-/* Name in the hero: keep the light-blue colour, drop the italic. */
-.hero-name em {
+/* Name in the hero and "connect": keep the light-blue colour, drop the italic. */
+.hero-name em,
+.contact-heading em {
   font-style: normal;
 }
 
@@ -1750,4 +1737,550 @@ footer span {
   .subtab {
     font-size: 0.66rem;
   }
+}
+
+/* =========================================================================
+   MODE SWITCH (nav)
+   ========================================================================= */
+.nav-links {
+  margin-left: auto;
+}
+
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 28px;
+}
+
+.mode-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--hl-rgb), 0.35);
+  background: rgba(var(--ac-rgb), 0.12);
+  color: var(--text-hi);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.3s;
+}
+
+.mode-toggle:hover {
+  background: rgba(var(--ac-rgb), 0.28);
+  border-color: rgba(var(--hl-rgb), 0.8);
+  transform: rotate(-18deg);
+}
+
+.mode-toggle:focus-visible,
+.greeter-btn:focus-visible {
+  outline: 2px solid rgba(var(--hl-rgb), 0.95);
+  outline-offset: 3px;
+}
+
+.mode-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mode-toggle svg circle {
+  fill: currentColor;
+}
+
+@media (max-width: 700px) {
+  .nav-tools {
+    margin-left: auto;
+  }
+}
+
+/* Cross-fade colours while the mode switches, and only then. */
+.mode-switching body,
+.mode-switching nav,
+.mode-switching .glass,
+.mode-switching .project-card,
+.mode-switching .skills-list,
+.mode-switching .exp-item,
+.mode-switching .pub-item,
+.mode-switching .section-label {
+  transition: background-color 0.5s, color 0.5s, border-color 0.5s;
+}
+
+/* =========================================================================
+   WAVING WHALE SHARK - interaction
+   ========================================================================= */
+.greeter-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.greeter-btn svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transition: transform 0.25s ease;
+}
+
+.whale-pupils {
+  transition: transform 0.15s ease-out;
+}
+
+.happy-eyes,
+.whale-grin {
+  opacity: 0;
+}
+
+.whale-blush {
+  transition: opacity 0.25s;
+}
+
+/* Hover: it notices you, waves harder and blushes. */
+.greeter-btn:hover svg {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.greeter-btn:hover .wave-fin {
+  animation-duration: 0.55s;
+}
+
+.greeter-btn:hover .whale-blush {
+  opacity: 1;
+}
+
+/* Click: a happy hop. */
+.greeter-btn.is-happy svg {
+  animation: whaleHop 1s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.greeter-btn.is-spinning svg {
+  animation: whaleSpin 1.2s cubic-bezier(0.45, 0, 0.3, 1);
+}
+
+.greeter-btn.is-happy .blink-eyes,
+.greeter-btn.is-happy .whale-smile {
+  opacity: 0;
+}
+
+.greeter-btn.is-happy .happy-eyes,
+.greeter-btn.is-happy .whale-grin,
+.greeter-btn.is-happy .whale-blush {
+  opacity: 1;
+}
+
+.greeter-btn.is-happy .wave-fin {
+  animation-duration: 0.35s;
+}
+
+@keyframes whaleHop {
+  0%   { transform: translateY(0) scale(1, 1); }
+  14%  { transform: translateY(3px) scale(1.1, 0.88); }
+  42%  { transform: translateY(-26px) scale(0.95, 1.07) rotate(-6deg); }
+  70%  { transform: translateY(0) scale(1.06, 0.94) rotate(3deg); }
+  85%  { transform: translateY(-5px) scale(1, 1); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* Every step lists the same functions in the same order, so the rotation
+   interpolates as an angle and the whale turns all the way round. */
+@keyframes whaleSpin {
+  0%   { transform: translateY(0) rotate(0deg) scale(1, 1); }
+  20%  { transform: translateY(4px) rotate(0deg) scale(1.08, 0.9); }
+  55%  { transform: translateY(-34px) rotate(-200deg) scale(1, 1); }
+  85%  { transform: translateY(0) rotate(-360deg) scale(1.05, 0.95); }
+  100% { transform: translateY(0) rotate(-360deg) scale(1, 1); }
+}
+
+.greeter-bubble {
+  position: absolute;
+  top: 18%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(225, 245, 255, 0.85);
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.85) 0 18%, rgba(190, 230, 250, 0.18) 40%, transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  animation: bubbleRise 1.6s ease-out forwards;
+}
+
+@keyframes bubbleRise {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift, 0), -110px) scale(1.15); }
+}
+
+.greeter-say {
+  position: absolute;
+  right: 92%;
+  bottom: 62%;
+  width: max-content;
+  max-width: 220px;
+  padding: 9px 14px;
+  border-radius: 14px 14px 4px 14px;
+  background: #f4fbff;
+  color: #10304d;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(0, 20, 40, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px) scale(0.9);
+  transform-origin: 100% 100%;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.greeter-say:empty {
+  display: none;
+}
+
+.greeter-say.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (max-width: 700px) {
+  .greeter-say {
+    max-width: 170px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .greeter-btn.is-happy svg,
+  .greeter-btn.is-spinning svg,
+  .greeter-bubble {
+    animation: none;
+  }
+  .greeter-bubble {
+    display: none;
+  }
+}
+
+/* =========================================================================
+   LIGHT MODE
+
+   data-mode="light" on <html>: the same sea at midday. Shallow, sunlit
+   turquoise water, pale panels and deep navy type.
+   ========================================================================= */
+[data-mode="light"] {
+  color-scheme: light;
+  --glass-bg: rgba(246, 251, 255, 0.62);
+  --glass-border: rgba(20, 80, 130, 0.16);
+  --text-hi: #0b2a44;
+  --text-mid: rgba(16, 50, 80, 0.84);
+  --text-lo: rgba(22, 62, 98, 0.66);
+  --hl-rgb: 18, 100, 175;
+  --ac-rgb: 40, 130, 210;
+}
+
+[data-mode="dark"] {
+  color-scheme: dark;
+}
+
+[data-mode="light"] body {
+  background-color: #8fd0e4;
+  background-image: linear-gradient(180deg, #cdeaf4 0%, #8fd0e4 38%, #3f9fc4 100%);
+}
+
+/* Nav */
+[data-mode="light"] nav {
+  background: rgba(244, 251, 255, 0.9);
+  border-bottom-color: rgba(var(--ac-rgb), 0.3);
+  box-shadow: 0 6px 24px rgba(10, 60, 100, 0.12);
+}
+
+[data-mode="light"] .nav-drawer {
+  background: rgba(244, 251, 255, 0.98);
+}
+
+[data-mode="light"] .nav-logo,
+[data-mode="light"] .nav-links a:hover,
+[data-mode="light"] .nav-links a.active,
+[data-mode="light"] .nav-drawer a.active,
+[data-mode="light"] .nav-drawer a:hover {
+  color: #0b2a44;
+}
+
+[data-mode="light"] .nav-links a,
+[data-mode="light"] .nav-drawer a {
+  color: rgba(16, 50, 80, 0.78);
+}
+
+[data-mode="light"] .nav-hamburger span {
+  background: #0b2a44;
+}
+
+/* Headings */
+[data-mode="light"] .page-title,
+[data-mode="light"] .contact-heading {
+  color: #0b2a44;
+  text-shadow: 0 1px 14px rgba(255, 255, 255, 0.7);
+}
+
+[data-mode="light"] .hero-name,
+[data-mode="light"] #hero .glass {
+  color: #0b2a44;
+  text-shadow: 0 1px 18px rgba(255, 255, 255, 0.75);
+}
+
+[data-mode="light"] .hero-name em,
+[data-mode="light"] .contact-heading em {
+  color: #1569b0;
+}
+
+[data-mode="light"] .hero-tagline {
+  color: rgba(12, 44, 72, 0.88);
+}
+
+[data-mode="light"] .section-label {
+  color: #0b2a44;
+  background: rgba(244, 251, 255, 0.92);
+}
+
+/* Buttons and tabs */
+[data-mode="light"] .btn-primary {
+  color: #ffffff;
+  background: rgba(var(--ac-rgb), 0.92);
+  border-color: rgba(var(--hl-rgb), 1);
+}
+
+[data-mode="light"] .btn-primary:hover {
+  background: rgba(var(--hl-rgb), 1);
+  border-color: #0b2a44;
+}
+
+[data-mode="light"] .btn-ghost {
+  color: #0b2a44;
+  background: rgba(244, 251, 255, 0.8);
+  border-color: rgba(11, 42, 68, 0.45);
+}
+
+[data-mode="light"] .btn-ghost:hover {
+  background: #ffffff;
+  border-color: #0b2a44;
+}
+
+[data-mode="light"] .subtab {
+  color: rgba(16, 50, 80, 0.85);
+  background: rgba(244, 251, 255, 0.85);
+  border-color: rgba(11, 42, 68, 0.22);
+}
+
+[data-mode="light"] .subtab:hover {
+  color: #0b2a44;
+}
+
+[data-mode="light"] .subtab.active,
+[data-mode="light"] .subtab.active:hover {
+  color: #ffffff;
+  background: #0f4c7f;
+  border-color: #0f4c7f;
+}
+
+[data-mode="light"] .pub-link,
+[data-mode="light"] .abstract-modal-code {
+  color: #0f4c7f;
+  background: #ffffff;
+  border-color: rgba(15, 76, 127, 0.45);
+  box-shadow: 0 1px 2px rgba(10, 50, 80, 0.08);
+}
+
+[data-mode="light"] .pub-link:hover,
+[data-mode="light"] .abstract-modal-code:hover {
+  color: #ffffff;
+  background: #0f4c7f;
+  border-color: #0f4c7f;
+}
+
+[data-mode="light"] .more-link a {
+  color: #1569b0;
+}
+
+[data-mode="light"] .pill {
+  color: #16466e;
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(15, 76, 127, 0.22);
+}
+
+[data-mode="light"] .pill:hover {
+  color: #0b2a44;
+  background: #ffffff;
+  border-color: rgba(15, 76, 127, 0.5);
+}
+
+[data-mode="light"] .project-card.placeholder {
+  background: rgba(244, 251, 255, 0.5);
+  border-color: rgba(11, 42, 68, 0.2);
+}
+
+/* Modal */
+[data-mode="light"] .abstract-modal-overlay {
+  background: rgba(10, 50, 80, 0.45);
+}
+
+[data-mode="light"] .abstract-modal-card {
+  background: rgba(248, 252, 255, 0.98);
+  box-shadow: 0 32px 80px rgba(10, 50, 80, 0.3), 0 0 0 1px rgba(var(--ac-rgb), 0.12);
+}
+
+[data-mode="light"] .abstract-modal-close:hover {
+  background: rgba(11, 42, 68, 0.06);
+}
+
+/* Whale shark's speech bubble reads as a little card in daylight. */
+[data-mode="light"] .greeter-say {
+  background: #dff0fb;
+  box-shadow: 0 8px 24px rgba(10, 50, 80, 0.2), 0 0 0 1px rgba(var(--ac-rgb), 0.18);
+}
+
+[data-mode="light"] .greeter-bubble {
+  border-color: rgba(40, 130, 210, 0.55);
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.95) 0 18%, rgba(120, 190, 240, 0.2) 40%, transparent 70%);
+}
+
+/* --- Pending / static publication entries ---------------------------------
+   No abstract yet, so they don't open the modal or react like a button. */
+.pub-item.pub-pending,
+.pub-item.pub-static {
+  cursor: default;
+}
+.pub-item.pub-pending:hover .pub-title,
+.pub-item.pub-static:hover .pub-title {
+  color: var(--text-hi);
+}
+.pub-status {
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(var(--hl-rgb), 0.75);
+  white-space: nowrap;
+}
+.pub-pending .pub-title {
+  opacity: 0.85;
+}
+
+/* Repo / paper links under an experience entry */
+.exp-links {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* =========================================================================
+   PAUSE MOTION (nav)
+
+   At data-motion="off" everything stops: entrance effects land in their
+   final state at once.
+   ========================================================================= */
+.motion-toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  flex: none;
+}
+
+/* The nav pill: pause/play icon plus a word, so it reads at a glance. */
+.motion-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--hl-rgb), 0.35);
+  background: rgba(var(--ac-rgb), 0.12);
+  color: var(--text-hi);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.motion-toggle:hover {
+  background: rgba(var(--ac-rgb), 0.28);
+  border-color: rgba(var(--hl-rgb), 0.8);
+}
+
+.motion-toggle:focus-visible {
+  outline: 2px solid rgba(var(--hl-rgb), 0.95);
+  outline-offset: 3px;
+}
+
+/* Paused stands out, so it is obvious the stillness is a setting. */
+.motion-toggle.is-paused {
+  background: rgba(var(--hl-rgb), 0.9);
+  border-color: rgba(var(--hl-rgb), 1);
+  color: #04182a;
+}
+
+[data-mode="light"] .motion-toggle.is-paused {
+  color: #fff;
+}
+
+@media (max-width: 700px) {
+  .motion-toggle {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .motion-toggle-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+[data-motion="off"] {
+  scroll-behavior: auto;
+}
+
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation: none !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+/* Entrance animations start hidden; show them where they would end up. */
+[data-motion="off"] .hero-name,
+[data-motion="off"] .hero-tagline,
+[data-motion="off"] .hero-cta,
+.intro-done .hero-name,
+.intro-done .hero-tagline,
+.intro-done .hero-cta {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+[data-motion="off"] .greeter-bubble {
+  display: none;
+}
+
+/* No italics anywhere on the site, including browser defaults. */
+em, i, cite, address, dfn, var {
+  font-style: normal;
 }

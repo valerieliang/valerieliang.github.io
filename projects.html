@@ -11,8 +11,24 @@
   <meta name="theme-color" content="#03243a"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css"/>
+  <script>
+    // Pick the colour mode before first paint: saved choice, else the OS setting.
+    (function () {
+      var m = null;
+      try { m = localStorage.getItem('mode'); } catch (e) {}
+      if (m !== 'light' && m !== 'dark') {
+        m = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-mode', m);
+      // Paused motion ('0') or full. Full unless the OS asks for reduced motion.
+      var v = null;
+      try { v = localStorage.getItem('motion'); } catch (e) {}
+      if (v === null) v = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? '0' : '100';
+      document.documentElement.setAttribute('data-motion', v === '0' ? 'off' : 'on');
+    })();
+  </script>
 </head>
 <body>
 
@@ -64,27 +80,7 @@
           <p class="project-lang">Python · MPC · MuJoCo</p>
           <div class="project-name">Rubble Rescue Quadruped</div>
           <p class="project-desc">
-            Drone-informed, priority-aware search and rescue with a Unitree Go2
-            quadruped in simulation. A drone's noisy survey seeds a belief over
-            survivor locations; the robot ranks whom to reach first by urgency
-            and travel time, approaches with a 10&nbsp;Hz MPC planner, and stays
-            clear of survivors and hazard zones through a control barrier
-            function safety filter.
-          </p>
-        </div>
-        <span class="project-arrow">&#8599;</span>
-      </a>
-
-      <a href="https://github.com/valerieliang/rfi-mitigation" target="_blank" rel="noopener" class="project-card">
-        <div class="project-main">
-          <p class="project-lang">Python · Signal Processing · ML</p>
-          <div class="project-name">RFI Mitigation for the NISAR Satellite Mission</div>
-          <p class="project-desc">
-            Radio frequency interference detection and mitigation for NISAR
-            Level-0 data, built at SURF@JPL 2026. A two-branch CNN learns the
-            eigenvalue cutoff per tile instead of using a fixed one, so heavily
-            contaminated tiles get cleaned properly and bright urban scatterers
-            survive rather than being discarded as interference.
+            Built a belief-based search, 10&nbsp;Hz MPC, and CBF-QP safety-filter stack in which a simulated drone hands a Unitree Go2 noisy survivor positions. Raised rescue score about 3&times; over no-prior coverage, and eliminated clearance violations (0 in 4,000+ filtered episodes), holding on a MuJoCo Go2 over physical rubble.
           </p>
         </div>
         <span class="project-arrow">&#8599;</span>
@@ -95,10 +91,7 @@
           <p class="project-lang">Python · PyTorch · Interpretability</p>
           <div class="project-name">Causal Intervention Analysis of Coconut LLM</div>
           <p class="project-desc">
-            Steering vector experiments for the Coconut LLM. Extracts and analyzes
-            steering vectors using contrastive pair methods (swap and cross-pair)
-            to push latent reasoning trajectories around, and evaluates how
-            superposition affects question answering.
+            Extracted steering vectors for the Coconut LLM with contrastive-pair methods (swap and cross-pair), used them to shift its latent reasoning trajectories, and evaluated how superposition affects question answering.
           </p>
         </div>
         <span class="project-arrow">&#8599;</span>
@@ -109,10 +102,7 @@
           <p class="project-lang">Python · SLAM · EKF</p>
           <div class="project-name">Monte Carlo EKF-SLAM Simulator</div>
           <p class="project-desc">
-            Active EKF-SLAM simulator for exploring unknown 2D environments. The
-            robot builds a feature-based map with an Extended Kalman Filter and
-            picks where to go next by Monte Carlo sampling driven by its own
-            positional uncertainty and expected information gain.
+            Implemented EKF-SLAM over corner and wall-line features from a simulated laser scan, with exploration driven by Monte Carlo sampling of candidate goals scored by map uncertainty. Reached 12.2&nbsp;cm pose RMSE with 100% feature recall in a 400&nbsp;s lab run; a NEES harness flagged overconfidence in a corridor.
           </p>
         </div>
         <span class="project-arrow">&#8599;</span>
@@ -123,8 +113,7 @@
       <section class="subtab-panel" role="tabpanel" data-panel="hardware"
                id="panel-hardware" aria-labelledby="tab-hardware" hidden>
         <p class="panel-lead">
-          An Arduino was picked up at HopHacks 2026, and learning and building
-          with it are now being started.
+          Won an Arduino at HopHacks 2026; now learning and building with it.
         </p>
 
         <p class="section-label">Builds</p>

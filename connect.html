@@ -11,8 +11,24 @@
   <meta name="theme-color" content="#03243a"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css"/>
+  <script>
+    // Pick the colour mode before first paint: saved choice, else the OS setting.
+    (function () {
+      var m = null;
+      try { m = localStorage.getItem('mode'); } catch (e) {}
+      if (m !== 'light' && m !== 'dark') {
+        m = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-mode', m);
+      // Paused motion ('0') or full. Full unless the OS asks for reduced motion.
+      var v = null;
+      try { v = localStorage.getItem('motion'); } catch (e) {}
+      if (v === null) v = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? '0' : '100';
+      document.documentElement.setAttribute('data-motion', v === '0' ? 'off' : 'on');
+    })();
+  </script>
 </head>
 <body>
 

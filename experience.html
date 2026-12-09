@@ -11,8 +11,24 @@
   <meta name="theme-color" content="#03243a"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css"/>
+  <script>
+    // Pick the colour mode before first paint: saved choice, else the OS setting.
+    (function () {
+      var m = null;
+      try { m = localStorage.getItem('mode'); } catch (e) {}
+      if (m !== 'light' && m !== 'dark') {
+        m = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-mode', m);
+      // Paused motion ('0') or full. Full unless the OS asks for reduced motion.
+      var v = null;
+      try { v = localStorage.getItem('motion'); } catch (e) {}
+      if (v === null) v = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? '0' : '100';
+      document.documentElement.setAttribute('data-motion', v === '0' ? 'off' : 'on');
+    })();
+  </script>
 </head>
 <body>
 
@@ -70,36 +86,24 @@
             <span class="exp-loc">Edwards AFB, CA</span>
           </div>
         </div>
-        <p class="exp-note">Flight Test Instrumentation &amp; System Integration Branch (Code 550)</p>
+        <p class="exp-note">Flight Test Instrumentation &amp; System Integration Branch (Code 550) &#183; Mentor: Sarkis Serge Mikaelian</p>
         <ul class="exp-bullets">
           <li>
-            It is being investigated whether actuator faults can be identified
-            from raw telemetry by a model small enough to run on NASA's
-            High-Performance Spaceflight Computing (HPSC) processor, so that
-            threshold logic which requires per-vehicle tuning, and which is
-            degraded when telemetry drops out, can be replaced.
+            Developed a telemetry-based actuator fault classifier for embedded inference on NASA&rsquo;s High-Performance Spaceflight Computing (HPSC) processor.
           </li>
           <li>
-            An 87K-parameter 1D CNN was built, by which seven actuator and
-            power-bus fault states are separated at 99.1% accuracy and
-            accuracy is held above 98% through two-second telemetry blackouts.
-            It was thereby established that a separate estimator is not
-            required for the blackout case.
+            Built an 87K-parameter one-dimensional convolutional neural network (1D CNN) classifying 9 actuator and power-bus health classes over 20-second windows at 99.65% held-out accuracy (ten-seed mean 97.9%), losing at most 1.1 points to telemetry outages of 0.2&nbsp;s or less.
           </li>
           <li>
-            The model was reduced 3.4&times; in size and 1.75&times; in
-            latency via int8 post-training quantization with no measurable
-            accuracy loss, and was thus brought inside the flight compute
-            budget.
+            Cut model size 3.8&times; (88.7&nbsp;KB of weights) with 8-bit integer (int8) post-training quantization, matching the float32 model on all 574 test windows, and wrote a standalone C build vectorized for the RISC-V Vector Extension, agreeing with PyTorch on 47 of 48 smoke-test windows under QEMU emulation.
           </li>
           <li>
-            The training corpus was constructed with no prior dataset: an
-            RS-485 driver was written to command the actuator, its noise
-            signature was characterized on hardware, and the response was
-            rebuilt in a Simulink plant model, where a 10&times;
-            torque-constant error in the existing model was surfaced.
+            Built the training dataset through hardware-in-the-loop collection: wrote an RS-485 actuator driver and characterized sensor noise, with Simulink system identification of the actuator; all 72 windows from 9 unseen hardware logs classified correctly.
           </li>
         </ul>
+        <p class="exp-links">
+          <a href="publications.html#publications" class="pub-link">Papers &#8599;</a>
+        </p>
       </article>
 
       <article class="exp-item" id="jpl">
@@ -113,30 +117,25 @@
             <span class="exp-loc">Pasadena, CA</span>
           </div>
         </div>
-        <p class="exp-note">NASA-ISRO Synthetic Aperture Radar (NISAR) Algorithm Development Team</p>
+        <p class="exp-note">NASA-ISRO Synthetic Aperture Radar (NISAR) Algorithm Development Team &#183; Mentors: Bo Huang, Heresh Fattahi</p>
         <ul class="exp-bullets">
           <li>
-            A failure mode in NISAR's radio frequency interference (RFI)
-            mitigation stage, in which heavily contaminated tiles are
-            under-nulled and genuine scatterers are over-nulled by a fixed
-            eigenvalue cutoff, was addressed by the boundary being learned per
-            tile with a two-branch CNN.
+            Developed a two-branch CNN that learns, per tile, the eigenvalue decomposition cutoff the NISAR mission uses to separate radio frequency interference (RFI) from synthetic aperture radar signal.
           </li>
           <li>
-            More residual RFI was suppressed than by classical
-            eigenvalue-decomposition methods in high-power regions, while
-            bright urban scatterers that are discarded as interference by the
-            deployed frequency-domain mitigation were preserved. A class of
-            scenes was thereby isolated in which the classical criterion is
-            systematically wrong rather than merely noisy.
+            Trained on 807K synthetic-RFI tiles from three NISAR scenes (Amazon, Berlin, Czech Republic); on 231K held-out tiles it reached 88.7% exact and 99.4% within-one-eigenvalue accuracy, with 99.997% recall on clean tiles.
           </li>
           <li>
-            Production and state-of-the-art quality was matched across a
-            curated seven-scene benchmark, and the work was delivered as a
-            drop-in stage by which existing HDF5 formats and pipeline
-            interfaces are preserved.
+            Preserved signal in low jammer-to-signal-ratio tiles, an edge case where traditional interference mitigation discards it along with weak interference.
+          </li>
+          <li>
+            Curated a 7-scene benchmark and matched production and state-of-the-art quality on it, as a drop-in stage compatible with existing HDF5 formats and pipeline interfaces.
           </li>
         </ul>
+        <p class="exp-links">
+          <a href="https://github.com/valerieliang/rfi-mitigation" target="_blank" rel="noopener" class="pub-link">Code &#8599;</a>
+          <a href="publications.html#presentations" class="pub-link">Presentation &#8599;</a>
+        </p>
       </article>
 
       <article class="exp-item" id="reu">
@@ -150,32 +149,25 @@
             <span class="exp-loc">Knoxville, TN</span>
           </div>
         </div>
-        <p class="exp-note">Advised by Dr. Subhadeep Chakraborty and Sabrullah Deniz</p>
+        <p class="exp-note">IREAAMU NSF REU Site &#183; Advisors: Subhadeep Chakraborty and Sabrullah Deniz</p>
         <ul class="exp-bullets">
           <li>
-            It was asked whether the idle time spent waiting by both vehicles
-            is recovered when fixed rendezvous points are removed from
-            truck-drone delivery, so that drones are launched from, and
-            reintercept, a truck in motion.
+            Developed multi-agent reinforcement learning for truck-drone delivery in which drones launch from and return to a moving truck, removing fixed rendezvous points.
           </li>
           <li>
-            Last-mile delivery time was reduced 33&ndash;48% against a
-            truck-only baseline across two Knoxville case studies, and the
-            upper end of the range was traced to the city's 80% one-way street
-            network rather than to the policy itself.
+            Reduced last-mile delivery time 33&ndash;48% vs. a truck-only baseline across two Knoxville case studies.
           </li>
           <li>
-            A single drone policy covering both delivery and moving-truck
-            interception was trained through a shared encoder with
-            phase-specific actor-critic heads, and was paired with a DQN truck
-            router in which prioritized experience replay is used.
+            Trained one drone policy for delivery and truck interception (shared encoder, phase-specific actor-critic heads) alongside a deep Q-network (DQN) truck router with prioritized experience replay.
           </li>
           <li>
-            The result was grounded in operational limits by a 20&ndash;80%
-            usable battery window and a 10-mile range being modeled, so that
-            the reported gains are held under fielded constraints.
+            Routed under vehicle constraints, a 20&ndash;80% usable battery window and 10-mile range, so results hold under fielded conditions.
           </li>
         </ul>
+        <p class="exp-links">
+          <a href="https://github.com/valerieliang/last-mile-rendezvous" target="_blank" rel="noopener" class="pub-link">Code &#8599;</a>
+          <a href="publications.html#publications" class="pub-link">Paper &#8599;</a>
+        </p>
       </article>
         </div>
       </section>
@@ -196,29 +188,16 @@
             <span class="exp-loc">Baltimore, MD</span>
           </div>
         </div>
-        <p class="exp-note">Student-run competition team &#183; autonomy subsystem of a competition rover fielded annually at the University Rover Challenge</p>
+        <p class="exp-note">Autonomy subsystem of a competition rover fielded annually at the University Rover Challenge</p>
         <ul class="exp-bullets">
           <li>
-            <strong>Autonomous Subteam Lead, Dec. 2025 &mdash;
-            Present.</strong> Eight engineers are led against a fixed
-            competition date. Timelines are set, and the interfaces where four
-            sensor pipelines meet the rest of the vehicle are owned, so that
-            mechanical and electrical work can be carried out without autonomy
-            being waited on.
+            <strong>Autonomous Subteam Lead (Dec. 2025 &ndash; Present):</strong> Lead 8 engineers; set timelines and own the interfaces between four sensor pipelines and the rest of the vehicle.
           </li>
           <li>
-            The team's GPS-independent localization module, a competition
-            requirement rather than an exercise, was delivered: visual
-            odometry was implemented, along with an Unscented Kalman Filter by
-            which encoder, inertial, satellite, and stereo measurements are
-            fused into a single pose estimate that is consumed directly by the
-            navigation stack.
+            Built the GPS-independent localization module required for competition as dual extended Kalman filters (EKFs) in ROS&nbsp;2 at 20&nbsp;Hz: a local filter fusing wheel odometry, ZED visual odometry, and inertial data, and a global filter adding GPS, which together own the odom and map transforms.
           </li>
           <li>
-            A visual SLAM pipeline was developed from scratch in ROS 2, with
-            the ZED SDK used for stereo depth, pose tracking, and mapping. It
-            was validated on recorded sequences before vehicle integration, so
-            that field time was spent on tuning rather than debugging.
+            Integrated ZED stereo SLAM, L76X GPS, and ICM-20948 IMU drivers behind one ROS&nbsp;2 launch file, with a containerized fake-sensor harness that scores both EKFs against expected paths and estimated IMU covariance from stationary recordings.
           </li>
         </ul>
       </article>
@@ -234,25 +213,16 @@
             <span class="exp-loc">Baltimore, MD</span>
           </div>
         </div>
-        <p class="exp-note">Student-run open-source project &#183; course-scheduling platform used by 6,000+ students across multiple universities, maintained in coordination with university IT</p>
+        <p class="exp-note">Production course-scheduling platform used by 6,000+ students across multiple universities, maintained as an open-source project in coordination with university IT</p>
         <ul class="exp-bullets">
           <li>
-            <strong>Team Lead, Feb. 2026 &mdash; Present.</strong> Outage
-            response is owned jointly with university IT, and 99.9% uptime is
-            maintained through registration periods, when the entire user base
-            arrives at once. Technical direction is set, and new members are
-            hired onto the team.
+            <strong>Team Lead (Feb. 2026 &ndash; Present):</strong> Own outage response with university IT, holding 99.9% uptime through peak registration; set technical direction, run the Git-based review and release workflow, and hire.
           </li>
           <li>
-            API ingestion pipelines were built with Python, Django,
-            PostgreSQL, and Docker so that institutional course catalogs could
-            be integrated. Upstream schema changes made by the university
-            without notice are absorbed, so that the platform is kept correct
-            each term.
+            Built REST API ingestion pipelines in Python, Django, PostgreSQL, and Docker that integrate institutional course catalogs and absorb unannounced upstream schema changes.
           </li>
           <li>
-            An automated prerequisite checker with PDF transcript parsing was
-            built.
+            Built an automated prerequisite checker with PDF transcript parsing.
           </li>
         </ul>
       </article>

@@ -2,8 +2,9 @@
    ocean.js — the backdrop for the shark theme.
 
    Two canvases behind the page. The first is a WebGL shader painting the
-   water: a moonlit horizon at the top of the page that turns into sea foam
-   seen from above as you scroll. The second, on the landing page only, draws
+   water: a moonlit (or, in light mode, sunlit) horizon at the top of the page.
+   As you scroll the camera tips down and a wave breaks over it, leaving you
+   looking straight down at foam on the surface, as on the other pages. The second, on the landing page only, draws
    two sharks breaching, with their spray, foam and reflections.
 
    main.js calls Ocean.start() / Ocean.stop() when the theme changes. Without
@@ -16,39 +17,46 @@
 
   var FRAG = [
     'precision highp float;',
-    'uniform vec2 uRes; uniform float uTime; uniform float uTilt;',
+    'uniform vec2 uRes; uniform float uTime; uniform float uTilt; uniform float uLight; uniform float uPage;',
     'float hash(vec2 p){ vec3 q = fract(vec3(p.xyx)*0.1031); q += dot(q, q.yzx+33.33); return fract((q.x+q.y)*q.z); }',
     'float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);',
     '  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }',
     'float fbm(vec2 p){ float v = 0.0, a = 0.5; for(int i=0;i<5;i++){ v += a*noise(p); p = mat2(1.6,1.2,-1.2,1.6)*p; a *= 0.5; } return v; }',
     'float ridge(vec2 p){ float v = 0.0, a = 0.6; for(int i=0;i<4;i++){ float n = 1.0-abs(2.0*noise(p)-1.0); v += a*n*n*n; p = mat2(1.6,1.2,-1.2,1.6)*p; a *= 0.5; } return v; }',
 
-    /* Horizon view. uv.y runs from the bottom of the screen. */
-    'vec3 horizon(vec2 uv, float asp){',
-    '  float h = 0.46; vec3 col;',
+    /* Horizon view. uv.y runs from the bottom of the screen. As the camera
+       pitches down (pitch 0 -> 1) the horizon slides up the screen and the
+       water ahead fills the view. */
+    'vec3 horizon(vec2 uv, float asp, float pitch){',
+    '  float off = pitch*0.28; float h = 0.46 + off; vec3 col;',
     '  float moon = exp(-pow((uv.x-0.97)/0.34, 2.0));',
     '  if(uv.y > h){',
-    '    float k = (uv.y-h)/(1.0-h);',
-    '    col = mix(vec3(0.075,0.255,0.345), vec3(0.030,0.115,0.200), smoothstep(0.0,0.75,k));',
-    '    float c = fbm(vec2(uv.x*asp*1.1 + uv.y*1.4 + uTime*0.008, uv.y*13.0 - uv.x*2.2));',
+    '    float sy = uv.y - off; float k = (sy-0.46)/0.54;',
+    '    col = mix(mix(vec3(0.075,0.255,0.345), vec3(0.030,0.115,0.200), smoothstep(0.0,0.75,k)),',
+    '              mix(vec3(0.780,0.900,0.950), vec3(0.420,0.680,0.900), smoothstep(0.0,0.75,k)), uLight);',
+    '    float c = fbm(vec2(uv.x*asp*1.1 + sy*1.4 + uTime*0.008, sy*13.0 - uv.x*2.2));',
     '    col += (c-0.5)*0.16*smoothstep(0.02,0.3,k)*vec3(0.5,0.85,1.0);',
     '    col += moon*0.07*(1.0-k)*vec3(0.5,0.9,1.0);',
     '    col += vec3(0.12,0.27,0.30)*exp(-k*38.0);',
     '  } else {',
-    '    float d = h-uv.y; float z = 1.0/(d+0.035);',
-    '    col = mix(vec3(0.105,0.250,0.395), vec3(0.012,0.045,0.100), smoothstep(0.0,0.30,d));',
-    '    vec2 w = vec2((uv.x-0.5)*asp*z*2.2, z*3.4);',
+    '    float d = h-uv.y; float dc = min(d, 0.46); float z = 1.0/(dc+0.035);',
+    '    col = mix(mix(vec3(0.105,0.250,0.395), vec3(0.012,0.045,0.100), smoothstep(0.0,0.30,d)),',
+    '              mix(vec3(0.300,0.620,0.760), vec3(0.090,0.380,0.560), smoothstep(0.0,0.30,d)), uLight);',
+    /* Past the old bottom of the screen the swell keeps its scale, so the
+       ripples never balloon into blobs as the camera looks down. */
+    '    vec2 w = vec2((uv.x-0.5)*asp*z*2.2, z*3.4 - max(d-0.46,0.0)*z*z*3.4);',
     '    float r = noise(w*vec2(1.0,2.2) + vec2(uTime*0.12, uTime*0.55));',
     '    r = mix(r, noise(w*vec2(2.3,4.1) - vec2(uTime*0.2, -uTime*0.3)), 0.4);',
     '    float near = smoothstep(0.0,0.09,d);',
     '    col += (r-0.5)*0.085*near*vec3(0.55,0.8,1.0);',
-    '    col += moon*(0.16*(1.0-d*1.4) + pow(smoothstep(0.42,0.85,r),2.0)*0.55*near)*vec3(0.45,0.68,0.95);',
+    '    col += moon*(0.16*max(0.0,1.0-d*1.4) + pow(smoothstep(0.42,0.85,r),2.0)*0.55*near*(1.0-smoothstep(0.4,0.9,d)))*vec3(0.45,0.68,0.95);',
     '    col += vec3(0.10,0.22,0.27)*exp(-d*70.0);',
     '  }',
     '  return col;',
     '}',
 
-    /* Looking straight down: dark water laced with foam. */
+    /* Looking straight down at dark water laced with foam: every page but
+       the landing, and the landing once the wave has passed. */
     'vec3 foam(vec2 uv, float asp){',
     '  vec2 p = vec2(uv.x*asp, uv.y)*2.6; float t = uTime*0.035;',
     '  vec2 w = vec2(fbm(p + vec2(t, -t)), fbm(p + vec2(5.2, 1.3) - t));',
@@ -56,21 +64,83 @@
     '  float mask = smoothstep(0.40, 0.72, body - (uv.x+uv.y-1.0)*0.10);',
     '  float lace = ridge(p*2.4 + w*3.0 + t);',
     '  float grain = fbm(p*9.0 + w*4.0);',
-    '  vec3 col = mix(vec3(0.008,0.055,0.130), vec3(0.055,0.250,0.400), smoothstep(0.25,0.75,body));',
+    '  vec3 col = mix(mix(vec3(0.008,0.055,0.130), vec3(0.055,0.250,0.400), smoothstep(0.25,0.75,body)),',
+    '                mix(vec3(0.120,0.470,0.650), vec3(0.280,0.680,0.800), smoothstep(0.25,0.75,body)), uLight);',
     '  float f = smoothstep(0.35,0.85,lace)*(0.18 + mask*0.9) + mask*mask*smoothstep(0.35,0.7,grain)*0.55;',
-    '  return mix(col, vec3(0.74,0.87,0.95), clamp(f,0.0,0.92));',
+    '  return mix(col, mix(vec3(0.74,0.87,0.95), vec3(0.82,0.94,0.98), uLight), clamp(f,0.0,0.92));',
+    '}',
+
+    /* Bubbles churned up in the wave's wake: two layers of cells drifting
+       up, only as many as the burst allows, so they thin out behind it. */
+    'float bubbles(vec2 p, float burst){',
+    '  float b = 0.0;',
+    '  for(int i=0;i<2;i++){',
+    '    float fi = float(i); float sc = 26.0 - fi*8.0;',
+    '    vec2 q = p*sc; q.y -= uTime*(1.6 + fi*0.9);',
+    '    q.x += sin(q.y*0.7 + fi*2.3 + uTime*1.3)*0.22;',
+    '    vec2 c = floor(q); vec2 f = fract(q) - 0.5;',
+    '    if(hash(c + fi*17.0) < burst){',
+    '      vec2 o = (vec2(hash(c+3.1), hash(c+5.7)) - 0.5)*0.36;',
+    '      float r = 0.08 + 0.14*hash(c+9.2); float d = length(f - o);',
+    '      float rim = (1.0 - smoothstep(r-0.03, r, d))*smoothstep(r-0.09, r-0.02, d);',
+    '      float spec = 1.0 - smoothstep(0.0, r*0.38, length(f - o - vec2(-r*0.35, r*0.35)));',
+    '      b += (rim*0.7 + spec*0.9)*(1.0 - fi*0.3);',
+    '    }',
+    '  }',
+    '  return b;',
     '}',
 
     'void main(){',
     '  vec2 uv = gl_FragCoord.xy/uRes; float asp = uRes.x/uRes.y;',
-    '  vec3 col = uTilt < 0.999 ? horizon(uv, asp) : vec3(0.0);',
-    '  if(uTilt > 0.001) col = mix(col, foam(uv, asp)*0.62, uTilt);',
+    '  vec3 col;',
+    '  if(uPage > 0.5) col = foam(uv, asp)*mix(0.62, 0.92, uLight);',
+    '  else {',
+    '    float pitch = smoothstep(0.0, 0.5, uTilt);',
+    '    float dive = smoothstep(0.3, 0.9, uTilt);',
+    '    if(dive <= 0.001) col = horizon(uv, asp, pitch);',
+    '    else if(dive >= 0.999) col = foam(uv, asp)*mix(0.62, 0.92, uLight);',
+    '    else {',
+    /* A wave breaks over the camera: its lip comes down from the top of the
+       screen trailing churning whitewater, and leaves the water below seen
+       from straight above, as on the other pages. */
+    '      float lip = mix(1.3, -0.35, dive);',
+    '      float wl = lip + (fbm(vec2(uv.x*asp*1.3, uTime*0.35))-0.5)*0.26 + (noise(vec2(uv.x*asp*6.0, uTime*1.5))-0.5)*0.05;',
+    '      float e = uv.y - wl;',
+    '      float m = smoothstep(-0.015, 0.015, e);',
+    '      vec3 hi = m < 0.999 ? horizon(uv, asp, pitch) : vec3(0.0);',
+    '      hi *= 1.0 - 0.38*exp(min(e,0.0)*5.0);',
+    '      float burst = 0.16*exp(-max(e,0.0)*9.0)*sin(dive*3.1416);',
+    '      vec3 lo = m > 0.001 ? foam(uv, asp)*mix(0.62, 0.92, uLight) : vec3(0.0);',
+    '      lo += bubbles(vec2(uv.x*asp, uv.y), burst)*mix(0.30, 0.40, uLight)*vec3(0.75,0.95,1.0);',
+    '      vec3 col2 = mix(hi, lo, m);',
+    /* Whitewater: thick at the lip, tearing into streaks as it falls. */
+    '      vec2 fq = vec2(uv.x*asp*3.2, uv.y*3.2 + uTime*2.2);',
+    '      vec2 fw = vec2(fbm(fq*0.8), fbm(fq*0.8 + vec2(6.3,1.7)));',
+    '      float churn = fbm(fq + fw*2.2);',
+    '      float lace = ridge(fq*1.7 + fw*3.0);',
+    '      float band = exp(-max(e,0.0)*7.0)*smoothstep(-0.03, 0.02, e);',
+    '      float wf = clamp(smoothstep(0.30, 0.62, churn + band*0.45)*band + smoothstep(0.5,0.9,lace)*band*0.6, 0.0, 1.0);',
+    '      vec3 white = mix(vec3(0.72,0.86,0.94), vec3(0.93,0.98,1.0), uLight);',
+    '      col2 = mix(col2, white, wf*0.92*(1.0 - smoothstep(0.75, 1.0, dive)));',
+    /* Spray thrown ahead of the lip. */
+    '      vec2 sg = vec2(uv.x*asp*55.0, uv.y*55.0 + uTime*9.0); vec2 si = floor(sg);',
+    '      float sp = step(0.9, hash(si + 5.0))*(1.0 - smoothstep(0.08, 0.22, length(fract(sg)-0.5)));',
+    '      col2 += sp*exp(min(e,0.0)*14.0)*(1.0-m)*0.6*white;',
+    '      col = col2;',
+    '    }',
+    '  }',
     '  col += (hash(gl_FragCoord.xy)-0.5)/255.0;',
     '  gl_FragColor = vec4(col, 1.0);',
     '}'
   ].join('\n');
 
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Motion speed, 0 (paused) to 1 (full), set from the slider in main.js.
+     The scene runs on its own clock (state.sim), advanced by real time times
+     the speed, so slowing down never jumps and pausing freezes it in place.
+     `still` is true while paused: nothing new is spawned and the canvases
+     repaint only on demand (scroll, resize, mode switch). */
+  var speed = 1;
+  var still = false;
   var state = null;
 
   function canvas(cls) {
@@ -104,7 +174,9 @@
       gl: gl,
       res: gl.getUniformLocation(prog, 'uRes'),
       time: gl.getUniformLocation(prog, 'uTime'),
-      tilt: gl.getUniformLocation(prog, 'uTilt')
+      tilt: gl.getUniformLocation(prog, 'uTilt'),
+      light: gl.getUniformLocation(prog, 'uLight'),
+      page: gl.getUniformLocation(prog, 'uPage')
     };
   }
 
@@ -131,8 +203,7 @@
     // Only the landing page has the horizon; elsewhere you look straight down.
     if (!state.landing) return 1;
     var h = window.innerHeight;
-    var t = Math.max(0, Math.min(1, (window.scrollY - h * 0.25) / (h * 0.75)));
-    return t * t * (3 - 2 * t);
+    return Math.max(0, Math.min(1, (window.scrollY - h * 0.05) / (h * 0.95)));
   }
 
   /* --- The leaping sharks ------------------------------------------------
@@ -382,9 +453,16 @@
         H: (150 * q.s + lift * 0.5) * q.k, span: span * q.k
       };
       p.T = Math.sqrt(8 * p.H / GRAVITY);
-      var t = still ? p.T * (0.42 + i * 0.2)
-        : (((now - 0.5 - q.delay) % PERIOD) + PERIOD) % PERIOD - LEAD;
-      if (!still && now < 0.5 + q.delay) return;
+      // Each shark's place in its cycle. Normally 0; when the page opens
+      // paused, shifted so both are in the air, at POSE[i] of their arc, by
+      // the time the scene freezes (see warmUp), and carry on from there.
+      if (state.offsets[i] === undefined) {
+        state.offsets[i] = state.poseAt === null ? 0
+          : p.T * POSE[i] + LEAD + 0.5 + q.delay - state.poseAt;
+      }
+      var tn = now + state.offsets[i];
+      var t = (((tn - 0.5 - q.delay) % PERIOD) + PERIOD) % PERIOD - LEAD;
+      if (tn < 0.5 + q.delay) return;
       if (t > p.T + 1.1) { state.prev[i] = null; return; }
       var f = leapFrame(p, t);
       f.line = p.line;
@@ -392,7 +470,7 @@
 
       // Splashes when the snout and the tail break the surface each way.
       var head = f.at(0, 0), tail = f.at(1, 0), last = state.prev[i];
-      if (!still && last) {
+      if (dt > 0 && last) {
         if (last.hy > p.line && head.y <= p.line) splash(head.x, p.line, p.s, 1, f.vx);
         if (last.ty > p.line && tail.y <= p.line) splash(tail.x, p.line, p.s, 0.45, f.vx);
         if (last.hy < p.line && head.y >= p.line) splash(head.x, p.line, p.s, 1.6, f.vx);
@@ -400,7 +478,7 @@
       }
       state.prev[i] = { hy: head.y, ty: tail.y };
 
-      if (!still) {
+      if (dt > 0) {
         // Water sheeting off where the body passes through the surface...
         var cx = crossing(f, p.line);
         if (cx !== null && t > -0.2) {
@@ -509,40 +587,78 @@
     });
   }
 
+  // Where each shark is frozen in its arc when the page opens paused: the
+  // big one near the top, the small one just past it, rolling over.
+  var POSE = [0.42, 0.62];
+  var WARM = 1.2;
+
+  // Opening paused: play the first WARM seconds of the breach off screen, so
+  // the frozen frame has the sharks up in the air with their spray around them.
+  function warmUp() {
+    state.poseAt = WARM;
+    for (var k = 0; k <= 72; k++) drawLeap(k * WARM / 72, k ? WARM / 72 : 0, 1);
+    state.sim = state.last = WARM;
+  }
+
   function render(ms) {
     if (!state) return;
-    var now = (ms - state.start) / 1000;
+    state.frame = 0;
+    if (state.leap && still && state.sim === 0 && state.poseAt === null) warmUp();
+    var real = ms / 1000;
+    if (state.lastReal !== null) state.sim += Math.min(0.1, real - state.lastReal) * speed;
+    state.lastReal = still ? null : real;
+    var now = state.sim;
     var tilt = tiltAmount();
     // About 30 frames a second is plenty for slow water.
-    if (still || now - state.lastWater > 0.032) {
-      state.lastWater = now;
+    if (still || real - state.lastWater > 0.032) {
+      state.lastWater = real;
       if (state.gl) {
         var g = state.gl;
         g.gl.uniform2f(g.res, state.water.width, state.water.height);
-        g.gl.uniform1f(g.time, still ? 8 : now);
+        // Start the water part-way through, so a paused first frame looks settled.
+        g.gl.uniform1f(g.time, 8 + now);
         g.gl.uniform1f(g.tilt, tilt);
+        g.gl.uniform1f(g.page, state.landing ? 0 : 1);
+        // Ease between night and day water when the mode is switched.
+        var want = document.documentElement.getAttribute('data-mode') === 'light' ? 1 : 0;
+        state.light += (want - state.light) * (still ? 1 : 0.08);
+        if (Math.abs(want - state.light) < 0.002) state.light = want;
+        g.gl.uniform1f(g.light, state.light);
         g.gl.drawArrays(g.gl.TRIANGLES, 0, 3);
       }
     }
-    if (state.leap) drawLeap(now, Math.min(0.05, now - state.last), 1 - Math.min(1, tilt * 1.6));
+    if (state.leap) {
+      // The breach rides up with the horizon as the camera tips down.
+      var p = Math.max(0, Math.min(1, tilt / 0.5)), pitch = p * p * (3 - 2 * p);
+      state.leap.style.transform = 'translateY(' + (-pitch * 0.28 * window.innerHeight).toFixed(1) + 'px)';
+      drawLeap(now, Math.max(0, Math.min(0.05, now - state.last)), 1 - Math.min(1, tilt * 2.2));
+    }
     state.last = now;
     if (window.SeaLife) {
-      // On the landing page they surface into view as the camera tips down.
-      window.SeaLife.draw(state.lifeCtx, still ? 0 : now, window.innerWidth, window.innerHeight, tilt);
+      // On the landing page they come into view once the wave has passed.
+      var under = Math.max(0, Math.min(1, (tilt - 0.6) / 0.4));
+      window.SeaLife.draw(state.lifeCtx, now, window.innerWidth, window.innerHeight, under);
     }
-    // The landing page starts clear and dims its reading column on scroll.
-    document.documentElement.style.setProperty('--sea-scrim', state.landing ? tilt : 1);
     if (!still) state.frame = requestAnimationFrame(render);
+  }
+
+  // Queue one frame, unless one is already coming.
+  function kick() {
+    if (state && !state.frame) state.frame = requestAnimationFrame(render);
   }
 
   function redraw() {
     if (!state) return;
     resize();
-    if (still) state.frame = requestAnimationFrame(render);
+    kick();
   }
 
-  function onScroll() {
-    if (still && state) state.frame = requestAnimationFrame(render);
+  function onScroll() { if (still) kick(); }
+
+  function setSpeed(s) {
+    speed = Math.max(0, Math.min(1, s));
+    still = speed === 0;
+    kick();
   }
 
   function stop() {
@@ -553,15 +669,16 @@
     if (state.water.parentNode) state.water.parentNode.removeChild(state.water);
     if (state.leap) state.leap.parentNode.removeChild(state.leap);
     state.life.parentNode.removeChild(state.life);
-    document.documentElement.style.removeProperty('--sea-scrim');
     state = null;
   }
 
   function start(landing) {
     stop();
     state = {
-      landing: landing, water: canvas('ocean-water'), start: performance.now(),
-      last: 0, lastWater: -1, prev: [], drops: [], rings: [], foam: []
+      landing: landing, water: canvas('ocean-water'), sim: 0, lastReal: null, frame: 0,
+      last: 0, lastWater: -1, prev: [], drops: [], rings: [], foam: [],
+      offsets: [], poseAt: null,
+      light: document.documentElement.getAttribute('data-mode') === 'light' ? 1 : 0
     };
     state.life = canvas('ocean-life');
     state.lifeCtx = state.life.getContext('2d');
@@ -577,5 +694,8 @@
     state.frame = requestAnimationFrame(render);
   }
 
-  window.Ocean = { start: start, stop: stop };
+  // While paused the water only repaints on demand.
+  function refresh() { if (still) kick(); }
+
+  window.Ocean = { start: start, stop: stop, refresh: refresh, setSpeed: setSpeed };
 })();

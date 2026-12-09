@@ -11,8 +11,24 @@
   <meta name="theme-color" content="#03243a"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css"/>
+  <script>
+    // Pick the colour mode before first paint: saved choice, else the OS setting.
+    (function () {
+      var m = null;
+      try { m = localStorage.getItem('mode'); } catch (e) {}
+      if (m !== 'light' && m !== 'dark') {
+        m = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-mode', m);
+      // Paused motion ('0') or full. Full unless the OS asks for reduced motion.
+      var v = null;
+      try { v = localStorage.getItem('motion'); } catch (e) {}
+      if (v === null) v = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? '0' : '100';
+      document.documentElement.setAttribute('data-motion', v === '0' ? 'off' : 'on');
+    })();
+  </script>
 </head>
 <body>
 
@@ -43,14 +59,37 @@
 
   <header class="page-head">
     <h1 class="page-title">Publications</h1>
-    <p class="page-intro">
-      Conference papers. Click an entry to read the abstract.
-    </p>
   </header>
 
   <div class="section-wrap" id="publications">
     <p class="section-label reveal">Conference Papers</p>
     <div class="stagger">
+
+      <div class="pub-item pub-pending">
+        <span class="pub-year">2027</span>
+        <div>
+          <p class="pub-title">Physics-bounded neural fault diagnosis &amp; prognosis for flight-control on a multicore processor.</p>
+          <p class="pub-authors">Mikaelian, S., Bailey, L., <strong>Liang, V.</strong>, Lemus, S., Melling, P., &amp; Zhao, X.</p>
+          <p class="pub-venue">IEEE Aerospace Conference 2027</p>
+          <p class="pub-links">
+            <a href="experience.html#armstrong" class="pub-link">Experience &#8599;</a>
+          </p>
+        </div>
+        <span class="pub-status">Accepted &middot; pending publication</span>
+      </div>
+
+      <div class="pub-item pub-pending">
+        <span class="pub-year">2027</span>
+        <div>
+          <p class="pub-title">Neural network actuator fault classification targeting the HPSC RISC-V processor.</p>
+          <p class="pub-authors"><strong>Liang, V.</strong>, Mikaelian, S. S., &amp; Lemus, S.</p>
+          <p class="pub-venue">AIAA AVIATION Forum 2027</p>
+          <p class="pub-links">
+            <a href="experience.html#armstrong" class="pub-link">Experience &#8599;</a>
+          </p>
+        </div>
+        <span class="pub-status">Under review &middot; pending publication</span>
+      </div>
 
       <div class="pub-item" role="button" tabindex="0"
         data-abstract="Traditional truck delivery systems face challenges in traffic congestion and remote accessibility, while drones are limited by payload capacity and operational range. To overcome these limitations, we propose a hybrid truck-drone last-mile delivery (LMD) framework featuring dynamic drone-truck rendezvous and unidirectional coordination. In our system, trucks serve as mobile depots, launching and retrieving drones in parallel to enhance delivery speed and coverage. We introduce a multi-agent reinforcement learning (MARL) model with asymmetric coordination: truck agents, modeled using Deep Q-Networks (DQN), optimize road routing, while drone agents, trained via Proximal Policy Optimization (PPO), leverage real-time truck state data to independently decide when to deliver or intercept the moving truck. This one-way coordination enables scalable, context-aware decision-making without centralized control. Evaluated on real-world maps using the University of Tennessee's REACH platform, our approach achieved up to 48% faster delivery times compared to truck-only logistics in trials with one truck and two drones. This framework is especially valuable for time-critical deliveries such as vaccines or emergency supplies to remote or disaster-affected regions, improving reliability, reducing costs, and increasing first-attempt success."
@@ -65,6 +104,7 @@
           <p class="pub-venue">Transportation Research Board 105th Annual Meeting, Washington, DC · Paper No. TRBAM-26-04038</p>
           <p class="pub-links">
             <a href="https://github.com/valerieliang/last-mile-rendezvous" target="_blank" rel="noopener" class="pub-link">Code &#8599;</a>
+            <a href="experience.html#reu" class="pub-link">Experience &#8599;</a>
           </p>
         </div>
         <span class="pub-abstract-hint">Abstract &#8599;</span>
@@ -72,9 +112,27 @@
 
     </div>
 
-    <p class="more-link">
-      <a href="experience.html#reu">The research behind it &#8599;</a>
-    </p>
+  </div>
+
+  <div class="section-wrap" id="presentations">
+    <p class="section-label reveal">Presentations</p>
+    <div class="stagger">
+
+      <div class="pub-item pub-static">
+        <span class="pub-year">2026</span>
+        <div>
+          <p class="pub-title">Learning the eigenvalue knee: CNN-based RFI detection for NISAR Level-0 data.</p>
+          <p class="pub-authors">Liang, V.</p>
+          <p class="pub-venue">Section 363, RF Remote Sensing Systems and Technology, NASA Jet Propulsion Laboratory, Pasadena, CA &middot; Aug. 2026</p>
+          <p class="pub-links">
+            <a href="https://github.com/valerieliang/rfi-mitigation" target="_blank" rel="noopener" class="pub-link">Code &#8599;</a>
+            <a href="experience.html#jpl" class="pub-link">Experience &#8599;</a>
+          </p>
+        </div>
+        <span class="pub-status">Talk</span>
+      </div>
+
+    </div>
   </div>
 
   <footer>

@@ -41,10 +41,12 @@
       half: [[54,-9, 40,-31, 17,-50], [6,-61, -10,-64, -18,-55], [-30,-40, -40,-20, -46,-9],
              [-48,-5, -50,-2, -51,0]]
     },
-    skate: {
-      nose: 76, edge: '#bcab8a', mid: '#ebe0c8', eye: [34, 10], ray: true, tail: -112,
-      half: [[66,-3, 55,-15, 39,-27], [22,-42, 5,-64, -7,-61], [-19,-49, -29,-27, -37,-15],
-             [-47,-19, -57,-17, -54,-8], [-52,-4, -52,-2, -52,0]]
+    manta: {
+      // Wide, swept-back wings, a blunt head and the two cephalic fins
+      // (the "horns") curling forward either side of the mouth.
+      nose: 44, edge: '#3a4659', mid: '#5d6c84', eye: [36, 21], ray: true, tail: -108, span: 100,
+      half: [[44,-7, 43,-13, 41,-18], [28,-34, 4,-82, -34,-106], [-24,-80, -20,-48, -32,-27],
+             [-40,-15, -44,-7, -46,0]]
     }
   };
 
@@ -57,7 +59,7 @@
       { kind: 'stingray', lane: 0.52, from: 0.93, dir: -1, speed: 13, len: 150 }
     ],
     experience: [
-      { kind: 'skate', lane: 0.22, from: 0.84, dir: -1, speed: 16, len: 150 },
+      { kind: 'manta', lane: 0.22, from: 0.84, dir: -1, speed: 16, len: 150 },
       { kind: 'reef', lane: 0.72, from: 0.08, dir: 1, speed: 24, len: 200 }
     ],
     projects: [
@@ -70,7 +72,7 @@
     ],
     connect: [
       { kind: 'whale', lane: 0.80, from: 0.14, dir: 1, speed: 15, len: 340 },
-      { kind: 'skate', lane: 0.22, from: 0.88, dir: -1, speed: 14, len: 130 }
+      { kind: 'manta', lane: 0.22, from: 0.88, dir: -1, speed: 14, len: 130 }
     ]
   };
 
@@ -83,7 +85,7 @@
     return function (x, y) {
       if (spec.ray) {
         // Wing tips beat; the midline stays still.
-        var reach = Math.min(1, Math.abs(y) / 60);
+        var reach = Math.min(1, Math.abs(y) / (spec.span || 60));
         var tail = x < -52 ? Math.sin(x * 0.045 + t * 1.6) * 9 * Math.min(1, (-52 - x) / 60) : 0;
         var beat = Math.sin(t * 2.1 + x * 0.035);
         return [x - beat * 7 * reach * reach, y * (1 + 0.13 * beat * reach) + tail];
@@ -142,6 +144,24 @@
     ctx.fill();
   }
 
+  // A manta's cephalic fin: a narrow lobe reaching forward from the head,
+  // its tip curling in toward the mouth. side is -1 or 1.
+  function horn(ctx, bend, side, t) {
+    var curl = Math.sin(t * 1.3 + side) * 2;
+    var p = function (x, y) { return bend(x, y * side); };
+    var a = p(40, 20), c1 = p(52, 26), c2 = p(64, 24 + curl), tip = p(68, 16 + curl);
+    var c3 = p(70, 10), c4 = p(62, 8), b = p(56, 11);
+    var c5 = p(48, 12), c6 = p(44, 11), e = p(40, 11);
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], tip[0], tip[1]);
+    ctx.bezierCurveTo(c3[0], c3[1], c4[0], c4[1], b[0], b[1]);
+    ctx.bezierCurveTo(c5[0], c5[1], c6[0], c6[1], e[0], e[1]);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+
   function markings(ctx, kind, bend) {
     var x, y;
     if (kind === 'whale') {
@@ -159,8 +179,22 @@
         ctx.quadraticCurveTo(m[0], m[1], b[0], b[1]);
         ctx.stroke();
       });
-    } else if (kind === 'stingray' || kind === 'skate') {
-      ctx.fillStyle = kind === 'skate' ? 'rgba(150, 128, 92, 0.45)' : 'rgba(255, 255, 255, 0.55)';
+    } else if (kind === 'manta') {
+      // Pale shoulder patches, swept back from the head like a chevron.
+      ctx.fillStyle = 'rgba(236, 244, 252, 0.78)';
+      [-1, 1].forEach(function (side) {
+        var a = bend(26, 12 * side), b = bend(6, 52 * side), c = bend(-6, 46 * side);
+        var d = bend(-14, 16 * side), m1 = bend(20, 34 * side), m2 = bend(0, 30 * side);
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        ctx.quadraticCurveTo(m1[0], m1[1], b[0], b[1]);
+        ctx.lineTo(c[0], c[1]);
+        ctx.quadraticCurveTo(m2[0], m2[1], d[0], d[1]);
+        ctx.closePath();
+        ctx.fill();
+      });
+    } else if (kind === 'stingray') {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
       [[8, 32, 3], [-6, 40, 2.2], [-18, 27, 2.6], [14, 22, 1.8], [-30, 14, 1.8]].forEach(function (d) {
         dot(ctx, bend, d[0], d[1], d[2]);
         dot(ctx, bend, d[0] - 3, -d[1], d[2]);
@@ -177,7 +211,8 @@
     ctx.fillStyle = 'rgba(0, 8, 20, 0.30)';
     outline(ctx, spec, bend);
     ctx.fill();
-    if (spec.ray) ribbon(ctx, bend, -44, spec.tail, 6);
+    if (spec.ray) ribbon(ctx, bend, -44, spec.tail, c.kind === 'manta' ? 3 : 6);
+    if (c.kind === 'manta') { ctx.strokeStyle = 'rgba(0,0,0,0)'; horn(ctx, bend, -1, t); horn(ctx, bend, 1, t); }
     ctx.restore();
 
     var g = ctx.createLinearGradient(0, -58, 0, 58);
@@ -187,11 +222,7 @@
 
     if (spec.ray) {
       ctx.fillStyle = spec.edge;
-      ribbon(ctx, bend, -44, spec.tail, c.kind === 'skate' ? 8 : 5);
-      if (c.kind === 'skate') {
-        blade(ctx, bend, -76, -92, 9);
-        blade(ctx, bend, -92, -106, 7);
-      }
+      ribbon(ctx, bend, -44, spec.tail, c.kind === 'manta' ? 2.5 : 5);
     }
 
     ctx.fillStyle = g;
@@ -203,7 +234,14 @@
 
     markings(ctx, c.kind, bend);
 
-    if (spec.ray) {
+    if (c.kind === 'manta') {
+      ctx.fillStyle = spec.edge;                     // the two horns
+      ctx.strokeStyle = 'rgba(230, 246, 255, 0.45)';
+      ctx.lineWidth = 0.9;
+      horn(ctx, bend, -1, t);
+      horn(ctx, bend, 1, t);
+      blade(ctx, bend, -38, -50, 4);                 // small dorsal fin
+    } else if (spec.ray) {
       ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
       blade(ctx, bend, 46, -46, 17);
     } else {
