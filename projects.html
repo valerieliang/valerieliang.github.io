@@ -74,7 +74,7 @@
 
       <section class="subtab-panel active" role="tabpanel" data-panel="software"
                id="panel-software" aria-labelledby="tab-software">
-        <p class="section-label">Featured</p>
+        <p class="section-label">Robotics</p>
         <div class="projects-grid stagger">
       <a href="https://github.com/valerieliang/rubble-rescue-quadruped" target="_blank" rel="noopener" class="project-card">
         <div class="project-main">
@@ -87,12 +87,12 @@
         <span class="project-arrow">&#8599;</span>
       </a>
 
-      <a href="https://github.com/valerieliang/steering-coconut-llm" target="_blank" rel="noopener" class="project-card">
+      <a href="https://github.com/valerieliang/ik-grasp-sim" target="_blank" rel="noopener" class="project-card">
         <div class="project-main">
-          <p class="project-lang">Python · PyTorch · Interpretability</p>
-          <div class="project-name">Causal Intervention Analysis of Coconut LLM</div>
+          <p class="project-lang">Python · MuJoCo · Motion Planning</p>
+          <div class="project-name">Classical Grasping Pipeline for a Franka Panda</div>
           <p class="project-desc">
-            Extracted steering vectors for the Coconut LLM with contrastive-pair methods (swap and cross-pair), used them to shift its latent reasoning trajectories, and evaluated how superposition affects question answering.
+            Built a classical pick pipeline in MuJoCo: depth-camera perception, antipodal grasp sampling, damped least-squares IK, RRT-Connect planning, and impedance control. Evaluated over 11,700 trials with every failure given a cause, plus a head-to-head against an imitation-learned ACT policy.
           </p>
         </div>
         <span class="project-arrow">&#8599;</span>
@@ -115,6 +115,20 @@
           <div class="project-name">Allegro Hand Webcam Teleoperation</div>
           <p class="project-desc">
             Retargeted MediaPipe webcam hand tracking onto a simulated 16-DoF Allegro hand in PyBullet to grasp, carry, and place objects and to work drawers and knobs. Sessions can be recorded and exported as training data for imitation learning.
+          </p>
+        </div>
+        <span class="project-arrow">&#8599;</span>
+      </a>
+        </div>
+
+        <p class="section-label">LLM Research</p>
+        <div class="projects-grid stagger">
+      <a href="https://github.com/valerieliang/steering-coconut-llm" target="_blank" rel="noopener" class="project-card">
+        <div class="project-main">
+          <p class="project-lang">Python · PyTorch · Interpretability</p>
+          <div class="project-name">Causal Intervention Analysis of Coconut LLM</div>
+          <p class="project-desc">
+            Extracted steering vectors for the Coconut LLM with contrastive-pair methods (swap and cross-pair), used them to shift its latent reasoning trajectories, and evaluated how superposition affects question answering.
           </p>
         </div>
         <span class="project-arrow">&#8599;</span>
