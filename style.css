@@ -1220,6 +1220,12 @@ footer span {
   margin-bottom: 20px;
 }
 
+/* A second label in the same panel needs room above it, or it touches the
+   last card of the group before it. */
+.subtab-panel .projects-grid + .section-label {
+  margin-top: 36px;
+}
+
 /* --- Connect -------------------------------------------------------------
    The page is a single card with no heading above it, so it takes the top
    spacing the page header would otherwise have provided. */
