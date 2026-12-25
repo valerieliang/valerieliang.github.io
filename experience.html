@@ -121,16 +121,16 @@
         <p class="exp-note">NASA-ISRO Synthetic Aperture Radar (NISAR) Algorithm Development Team &#183; Mentors: Bo Huang, Heresh Fattahi</p>
         <ul class="exp-bullets">
           <li>
-            Developed a two-branch CNN that learns, per tile, the eigenvalue decomposition cutoff the NISAR mission uses to separate radio frequency interference (RFI) from synthetic aperture radar signal.
+            Developed a two-branch CNN that learns, per coherent processing interval, the eigenvalue decomposition cutoff the NISAR mission uses to separate radio frequency interference (RFI) from synthetic aperture radar signal.
           </li>
           <li>
-            Trained on 807K synthetic-RFI tiles from three NISAR scenes (Amazon, Berlin, Czech Republic); on 231K held-out tiles it reached 88.7% exact and 99.4% within-one-eigenvalue accuracy, with 99.997% recall on clean tiles.
+            Trained on 807K intervals with synthetic RFI injected into clean data from three NISAR scenes (Amazon, Berlin, Czech Republic); on 231K held-out intervals it reached 88.7% exact and 99.4% within-one-eigenvalue accuracy, with 99.997% recall on clean intervals.
           </li>
           <li>
-            Preserved signal in low jammer-to-signal-ratio tiles, an edge case where traditional interference mitigation discards it along with weak interference.
+            Judged each interval on its own instead of applying one threshold per block, so clean intervals inside contaminated blocks keep their signal; weak (low jammer-to-signal-ratio) interference remains the main limitation.
           </li>
           <li>
-            Curated a 7-scene benchmark and matched production and state-of-the-art quality on it, as a drop-in stage compatible with existing HDF5 formats and pipeline interfaces.
+            Integrated the model into the mission's ISCE3-based processing chain as a drop-in replacement for block-level thresholding; across seven real NISAR scenes, it suppressed strong and moderate RFI and left clean areas visibly unchanged.
           </li>
         </ul>
         <p class="exp-links">
