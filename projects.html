@@ -103,7 +103,7 @@
           <p class="project-lang">Python · SLAM · EKF</p>
           <div class="project-name">Monte Carlo EKF-SLAM Simulator</div>
           <p class="project-desc">
-            Implemented EKF-SLAM over corner and wall-line features from a simulated laser scan, with exploration driven by Monte Carlo sampling of candidate goals scored by map uncertainty. Reached 12.2&nbsp;cm pose RMSE with 100% feature recall in a 400&nbsp;s lab run; a NEES harness flagged overconfidence in a corridor.
+            Implemented EKF-SLAM over corner and wall-line features from a simulated laser scan, with exploration driven by Monte Carlo sampling of candidate goals scored by map uncertainty. A 240-run multi-seed sweep measured 14.5&nbsp;cm mean pose RMSE in the lab world, but found the filter overconfident (median pose NEES 4.8 in the lab and 56.6 in a corridor, against an ideal of 3), with lab maps holding about twice as many features as the room has.
           </p>
         </div>
         <span class="project-arrow">&#8599;</span>
